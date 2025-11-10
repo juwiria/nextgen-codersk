@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Management - Schedura</title>
+
+  <link rel="icon" type="image/png" href="img/logo1.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<nav class="navbar">
+  <h1>Schedura</h1>
+  <div class="nav-links">
+    <a href="home.html">🏠 Home</a>
+    <a href="time.html">⏱️ Time Management</a>
+    <a href="finance.html">💵 Finances</a>
+    <a href="future.html">🗞️ Future Planning</a>
+    <a href="health.html">👟 Sports & Health</a>
+
+    <!-- Buttons inside the same container -->
+    <button id="modeToggle">🌙</button>
+    <button id="tts-btn">🔊 Talk</button>
+    <button id="tts-stop-btn">⏹️ Stop</button>
+  </div>
+</nav>
+
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- Images & Helpful Link -->
+    <section class="images-section">
+      <div class="images-container">
+        <div class="image-box" data-tts="Organize your tasks visually">
+          <img src="img/time1.jpg" alt="Plan Ahead" class="interactive-img">
+          <p>Organize your tasks visually</p>
+        </div>
+        <div class="image-box" data-tts="Track your productivity efficiently">
+          <img src="img/time2.jpg" alt="Focus Timer" class="interactive-img">
+          <p>Track your productivity efficiently</p>
+        </div>
+      </div>
+      <p class="helpful-link" data-tts="Helpful Time Management Tips">
+        <a href="https://www.mindtools.com/pages/main/newMN_HTE.htm" target="_blank" data-tts="Learn more about time management">
+          Helpful Time Management Tips
+        </a>
+      </p>
+    </section>
+
+    <!-- UPCOMING TASKS -->
+    <section class="tasks-section">
+      <h2 data-tts="Upcoming Tasks">Upcoming Tasks</h2>
+      <div class="tasks-grid" id="task-list">
+        <div class="task-box" data-tts="Example Task">Example Task <button class="delete-task" data-tts="Delete this task">❌</button></div>
+      </div>
+      <button class="btn" id="add-task-btn" data-tts="Add a new task"><i class="fas fa-plus"></i> Add Task</button>
+    </section>
+
+    <!-- TASK TIMER -->
+    <section class="timer-section">
+      <h2 data-tts="Task Timer">Task Timer</h2>
+      <div class="timer-box">
+        <div id="timer" data-tts="Current timer value">00:00:00</div>
+        <div class="timer-buttons">
+          <button class="btn" onclick="startTimer()" data-tts="Start timer"><i class="fas fa-play"></i> Start</button>
+          <button class="btn" onclick="stopTimer()" data-tts="Stop timer"><i class="fas fa-pause"></i> Stop</button>
+          <button class="btn" onclick="resetTimer()" data-tts="Reset timer"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLEEP TRACKER -->
+    <section class="sleep-section">
+      <h2 data-tts="Sleep Tracker">Sleep Tracker</h2>
+      <div class="sleep-schedule">
+        <h3 data-tts="Sleep Schedule">Sleep Schedule</h3>
+        <label data-tts="Start time">Start Time:</label>
+        <input type="time" id="sleep-start" data-tts="Select start time">
+        <label data-tts="End time">End Time:</label>
+        <input type="time" id="sleep-end" data-tts="Select end time">
+        <button class="btn" id="calculate-sleep" data-tts="Calculate sleep hours"><i class="fas fa-calculator"></i> Calculate Sleep</button>
+        <div class="sleep-chart" id="sleep-output" data-tts="Your sleep hours will appear here">Your sleep hours will appear here</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CIRCULAR NOTE BUTTON -->
+  <div class="note-circle" id="note-btn" data-tts="Open note popup">📝</div>
+
+  <!-- NOTE POPUP -->
+  <div class="note-popup" id="note-popup">
+    <textarea placeholder="Write your note for this page..." data-tts="Write your note"></textarea>
+    <button id="close-note" data-tts="Close note popup">Close</button>
+  </div>
+
+  <!-- FOOTER -->
+<footer class="footer" role="contentinfo" data-tts="Footer: Made by Nextgen Coders with love">
+  <p>© 2025 Schedura — Made by Nextgen Coders ❤️</p>
+</footer>
+
+
+  <!-- SCRIPT -->
+  <script src="tts.js" defer></script>
+  <script src="time.js" defer></script>
+
+</body>
+</html>

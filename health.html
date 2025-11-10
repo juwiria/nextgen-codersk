@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedura — Sports & Health</title>
+
+  <link rel="icon" type="image/png" href="img/logo1.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Schedura</h1>
+  <div class="nav-links">
+    <a href="home.html">🏠 Home</a>
+    <a href="time.html">⏱️ Time Management</a>
+    <a href="finance.html">💵 Finances</a>
+    <a href="future.html">🗞️ Future Planning</a>
+    <a href="health.html">👟 Sports & Health</a>
+
+    <!-- Buttons inside the same container -->
+    <button id="modeToggle">🌙</button>
+    <button id="tts-btn">🔊 Talk</button>
+    <button id="tts-stop-btn">⏹️ Stop</button>
+  </div>
+</nav>
+
+
+<main class="dashboard">
+  <section class="left-panel">
+
+    <div class="motivation">
+      <h2 id="motivational-text" data-tts="Motivational text">Loading inspiration...</h2>
+    </div>
+
+    <div class="tasks">
+      <h3 data-tts="Water Tracker">💧 Water Tracker</h3>
+      <p id="water-count" data-tts="Glasses drunk count">Glasses drunk: 0</p>
+      <div class="water-progress"><div id="progress-fill"></div></div>
+      <button id="drink-water" data-tts="Add a glass of water">+ Add Glass</button>
+    </div>
+
+    <div class="tasks">
+      <h3 data-tts="Quick Workout Log">🏋️ Quick Workout Log</h3>
+      <ul id="fitness-log" data-tts="Fitness log entries"></ul>
+      <button id="add-workout" data-tts="Log a workout">+ Log Workout</button>
+    </div>
+
+    <div class="daily-challenge">
+      <h3 data-tts="Daily Challenge">🔥 Daily Challenge</h3>
+      <p id="challenge-text" data-tts="Daily challenge text">Loading challenge...</p>
+      <button id="new-challenge-btn" data-tts="Generate new challenge">New Challenge</button>
+    </div>
+
+  </section>
+
+  <section class="right-panel">
+    <div class="goals">
+      <h3 data-tts="Meal Tracker">🍽️ Meal Tracker</h3>
+      <div class="sports-images">
+        <div class="meal-box" data-tts="Breakfast logging">
+          <img src="img/oat.jpg" alt="Breakfast" class="health-img">
+          <p id="meal1">Breakfast: <span>Not logged</span></p>
+          <button onclick="logMeal('meal1')" data-tts="Log Breakfast">Log Breakfast</button>
+        </div>
+        <div class="meal-box" data-tts="Lunch and Dinner logging">
+          <img src="img/meal.jpg" alt="Lunch/Dinner" class="health-img">
+          <p id="meal2">Lunch/Dinner: <span>Not logged</span></p>
+          <button onclick="logMeal('meal2')" data-tts="Log Lunch or Dinner">Log Meal</button>
+          <p>
+            <a href="https://www.healthline.com/nutrition/healthy-eating-tips" target="_blank" data-tts="Read healthy eating tips">
+              Healthy Eating Tips
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="note-circle" id="note-btn" data-tts="Open note popup">📝</div>
+
+<div class="note-popup" id="note-popup">
+  <textarea placeholder="Write your note for this page..." data-tts="Write your note"></textarea>
+  <button id="close-note" data-tts="Close note popup">Close</button>
+</div>
+
+<footer class="footer" role="contentinfo" data-tts="Footer: Made by Nextgen Coders with love">
+  <p>© 2025 Schedura — Made by Nextgen Coders ❤️</p>
+</footer>
+
+
+<script src="tts.js" defer></script>
+<script src="health.js" defer></script>
+
+</body>
+</html>

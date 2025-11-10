@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedura — Master Your Time</title>
+<link rel="icon" type="image/png" href="img/logo1.png">
+<link rel="shortcut icon" href="img/logo1.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  
+
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to <span>Schedura</span></h1>
+      <p id="quote">Loading motivation...</p>
+      <a href="home.html" class="start-btn">Start Your Journey</a>
+    </div>
+  </section>
+
+ 
+
+
+  <script>
+    // Dynamic motivational quotes
+    const quotes = [
+      "Time isn’t found — it’s created.",
+      "Every minute well-planned is an hour earned.",
+      "Discipline turns dreams into results.",
+      "Plan today to own tomorrow.",
+      "Small steps daily lead to big victories."
+    ];
+
+    const quoteElement = document.getElementById("quote");
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    quoteElement.textContent = randomQuote;
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,1583 @@
+:root {
+  --milky-coffee: #2f4156;
+  --roasted-peach: #567c8d;
+  --whole-wheat: #c8d9e6;
+  --eucalyptus: #6b8a92;
+  --cream: #f5efeb;
+  --radius: 14px;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Full-page hero section */
+body, html {
+  height: 100%;
+  font-family: "Poppins", 'Times New Roman', Times, serif;
+  background-color: var(--whole-wheat);
+}
+
+/* Hero background with overlay */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(47,65,86,0.5), rgba(47,65,86,0.5)),
+              url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1600&q=80")
+              center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: white;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(47, 65, 86, 0.4);
+}
+
+/* Hero content grid */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.hero-content h1 span {
+  color: var(--roasted-peach);
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  color: var(--whole-wheat);
+  background: rgba(255,255,255,0.15);
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius);
+  backdrop-filter: blur(4px);
+}
+
+.start-btn {
+  margin-top: 1rem;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--roasted-peach), var(--milky-coffee));
+  color: white;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+
+
+
+
+:root {
+    --milky-coffee: #2f4156;
+    --roasted-peach: #567c8d;
+    --whole-wheat: #c8d9e6;
+    --eucalyptus: #6b8a92;
+    --cream: #f5efeb;
+    --radius: 14px;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    /* Consolidated font definition. Removed the second body font style */
+    font-family: "Poppins", 'Times New Roman', Times, serif; 
+}
+
+/* === STICKY FOOTER SETUP (The Fix) === */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* 1. Ensures the page takes up at least the full screen height */
+    min-height: 100vh;
+    /* 2. Enables Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content wrappers MUST have flex-grow: 1 to push the footer down */
+.dashboard {
+    flex-grow: 1; /* <-- Crucial property */
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background: var(--whole-wheat);
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.container {
+    /* Added flex-grow: 1 here as well, in case this is your main wrapper */
+    flex-grow: 1; /* <-- Crucial property */
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+/* ====================================== */
+
+
+/* --- Navigation --- */
+.navbar {
+    background: linear-gradient(90deg, var(--milky-coffee), var(--roasted-peach));
+    color: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--whole-wheat);
+}
+
+/* --- Dashboard Layout & Left Panel --- */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.live-clock {
+    background: var(--milky-coffee);
+    color: white;
+    font-size: 2.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+    letter-spacing: 2px;
+}
+
+.motivation h2 {
+    background: white;
+    color: var(--milky-coffee);
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 1.3rem;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.tasks {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.tasks h3 {
+    margin-bottom: 1rem;
+    color: var(--milky-coffee);
+}
+
+.tasks ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    color: var(--eucalyptus);
+}
+
+.tasks ul li:last-child {
+    border-bottom: none;
+}
+
+#add-task {
+    margin-top: 1rem;
+    background: var(--roasted-peach);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-task:hover {
+    background: var(--milky-coffee);
+    transform: translateY(-2px);
+}
+
+/* --- Right Panel --- */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.goals {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.sports-images {
+    display: flex; 
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.goal {
+    background: var(--roasted-peach);
+    color: white;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.goal:hover {
+    transform: scale(1.15);
+    background: var(--milky-coffee);
+}
+
+.goal.completed {
+    background: #3b7a57;
+    transform: scale(1.25);
+}
+
+.notes {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.notes h3 {
+    color: var(--milky-coffee);
+    margin-bottom: 0.8rem;
+}
+
+#note-area {
+    width: 100%;
+    height: 180px;
+    border: 1px solid var(--whole-wheat);
+    border-radius: var(--radius);
+    padding: 0.8rem;
+    font-size: 1rem;
+    outline: none;
+    resize: none;
+    transition: 0.3s;
+}
+
+#note-area:focus {
+    border-color: var(--roasted-peach);
+    box-shadow: 0 0 8px rgba(86, 124, 141, 0.3);
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--milky-coffee);
+    color: var(--cream);
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* --- Utility Styles --- */
+button {
+    background: var(--roasted-peach);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 0.5rem;
+}
+
+button:hover {
+    background: var(--milky-coffee);
+    transform: translateY(-2px);
+}
+
+/* Health & Meal Images */
+.health-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+}
+
+/* Meal Box Styling */
+.meal-box {
+    flex: 1;
+    background: white;
+    padding: 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.meal-box p a {
+    color: var(--roasted-peach);
+    text-decoration: none;
+    font-weight: bold;
+    display: block; 
+    margin-top: 0.5rem;
+}
+
+.meal-box p a:hover {
+    color: var(--milky-coffee);
+    text-decoration: underline;
+}
+
+/* FUTURE PLANNING SECTION */
+.future-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+}
+
+/* SECTION HEADINGS */
+.container h2 {
+    margin-bottom: 20px;
+    color: #2f4156;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #57c5b6;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* TASKS */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.task-box {
+    background: linear-gradient(145deg, #567c8d, #4a6a78);
+    color: #fff;
+    padding: 25px 15px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.1);
+}
+
+.task-box:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.15), -8px -8px 20px rgba(255,255,255,0.1);
+}
+
+/* TIMER */
+.timer-box {
+    background: #f5efeb;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.timer-box #timer {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: #2f4156;
+    font-weight: 600;
+}
+
+.btn {
+    background: linear-gradient(90deg, #2f4156, #567c8d);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, #57c5b6, #2f4156);
+    transform: scale(1.05);
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+
+:root {
+  --milky-coffee: #2f4156;
+  --roasted-peach: #567c8d;
+  --whole-wheat: #d4dee6;
+  --eucalyptus: #6b8a92;
+  --cream: #ffffff;
+  --radius: 14px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--whole-wheat);
+  color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg, var(--milky-coffee), var(--roasted-peach));
+  color: var(--cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+}
+
+.nav-links a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--roasted-peach);
+}
+
+
+
+.dashboard {
+  flex-grow: 1; 
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  
+ 
+  background: #E5EBF2; 
+
+  
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.tasks, .timer-box, .sleep-section, .goals, .notes, .image-box {
+  background: var(--cream);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+/* BUTTONS */
+button, .btn {
+  background: var(--roasted-peach);
+  color: var(--cream);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: var(--milky-coffee);
+  transform: translateY(-2px);
+}
+
+/* IMAGES */
+.health-img, .interactive-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* HELPFUL LINK */
+.helpful-link a {
+  color: var(--roasted-peach);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.helpful-link a:hover {
+  color: var(--milky-coffee);
+  text-decoration: underline;
+}
+
+/* TASKS */
+.tasks-grid .task-box {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.tasks-grid .task-box:hover {
+  transform: scale(1.05);
+}
+
+/* TIMER */
+.timer-box {
+  text-align: center;
+}
+
+#timer {
+  font-size: 2rem;
+  color: var(--milky-coffee);
+}
+
+/* SLEEP TRACKER */
+.sleep-section select {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--eucalyptus);
+}
+
+/* NOTES */
+.note-popup, .note-circle {
+  z-index: 1000;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--milky-coffee);
+  color: var(--cream);
+}
+/* =========================
+   NOTE POPUP & BUTTON
+   ========================= */
+.note-circle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #567c8d; /* roasted-peach */
+  color: white;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s, background 0.3s;
+  z-index: 1000;
+}
+
+.note-circle:hover {
+  background: #2f4156; /* milky-coffee */
+  transform: scale(1.1);
+}
+
+/* Popup container */
+.note-popup {
+  position: fixed;
+  bottom: 110px;
+  right: 30px;
+  width: 300px;
+  max-width: 90%;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  padding: 1rem;
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.note-popup.active {
+  display: flex;
+}
+
+.note-popup textarea {
+  width: 100%;
+  height: 120px;
+  padding: 0.8rem;
+  border-radius: 14px;
+  border: 1px solid #d4dee6; /* whole-wheat */
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.95rem;
+  resize: none;
+  margin-bottom: 0.5rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.note-popup textarea:focus {
+  border-color: #567c8d; /* roasted-peach */
+  box-shadow: 0 0 8px rgba(86,124,141,0.3);
+}
+
+.note-popup button {
+  background: #567c8d; /* roasted-peach */
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.note-popup button:hover {
+  background: #2f4156; /* milky-coffee */
+  transform: translateY(-2px);
+}
+
+
+
+/* Images & Helpful Link Section */
+.images-section {
+  background: #d4dee6; /* whole-wheat */
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  margin-bottom: 2rem;
+}
+
+.images-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.image-box {
+  flex: 1;
+  min-width: 150px;
+  background: #ffffff; /* cream */
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.interactive-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-box p {
+  padding: 0.5rem;
+  font-weight: 500;
+  color: #2f4156; /* milky-coffee */
+}
+
+.helpful-link {
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.helpful-link a {
+  color: #567c8d; /* roasted-peach */
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.helpful-link a:hover {
+  color: #2f4156; /* milky-coffee */
+  text-decoration: underline;
+}
+
+
+
+
+
+#spendingChart {
+   
+    max-width: 300px;
+    max-height: 300px; 
+    
+    
+    display: block;
+    margin: 0 auto;
+}
+
+
+.goals.chart-wrapper {
+    padding: 15px; 
+    margin-top: 1.5rem; 
+}
+
+
+
+
+
+
+#goalChart {
+    max-width: 300px; 
+    max-height: 300px; 
+    display: block;
+    margin: 10px auto 0;
+}
+
+
+
+
+
+
+.daily-challenge {
+    background: white;
+    padding: 1.5rem; 
+    border-radius: var(--radius); 
+    box-shadow: var(--shadow); 
+}
+
+.daily-challenge h3 {
+    margin-bottom: 1rem;
+    color: var(--milky-coffee); 
+}
+
+
+
+
+
+.water-progress {
+    background: var(--whole-wheat); 
+    border-radius: var(--radius);
+    height: 15px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%; 
+    background: #4fc3f7; 
+    transition: width 0.4s ease-in-out;
+}
+
+
+
+
+
+
+
+:root {
+    /* Updated variables for better contrast */
+    --milky-coffee: #2f4156;    /* Dark Blue/Gray */
+    --roasted-peach: #567c8d;   /* Medium Blue/Gray */
+    --eucalyptus: #6b8a92;      /* Medium-Dark Blue/Gray */
+    --whole-wheat: #d4dee6;     /* Light Gray/Blue (Used for Dashboard) */
+    --cream: #ffffff;           /* Pure White (Used for Cards/Background) */
+    --radius: 14px;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Times New Roman', Times, serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* === STICKY FOOTER & BODY BACKGROUND FIX === */
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Sets the base background, which will be covered by .dashboard */
+    background: var(--whole-wheat); 
+    color: #333;
+}
+
+/* Dashboard Background Contrast Fix */
+.dashboard {
+    flex-grow: 1; /* CRUCIAL: Makes content area grow */
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    /* Use a color that strongly contrasts with the white cards */
+    background: var(--whole-wheat); /* Keeping your selected light color, but ensuring it's defined once */
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.container {
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* --- Navigation (NAVBAR) --- */
+.navbar {
+    background: linear-gradient(90deg, var(--milky-coffee), var(--roasted-peach));
+    color: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--cream); /* Links are white */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    /* FIX: Changed hover color to a high-contrast choice (lighter gray) */
+    color: var(--whole-wheat); 
+}
+
+/* --- Dashboard Layout & Panels --- */
+.left-panel, .right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* General card styling (Tasks, Goals, Sleep Tracker, etc.) */
+.tasks, .goals, .meal-box, .daily-challenge, .timer-box {
+    background: var(--cream); /* White cards */
+    padding: 1.5rem; /* Using 1.5rem for consistency */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.tasks h3, .goals h3, .notes h3, .daily-challenge h3 {
+    margin-bottom: 1rem;
+    color: var(--milky-coffee);
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--milky-coffee);
+    color: var(--cream);
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* --- Component Specific Styles --- */
+
+/* Motivation Box */
+.motivation h2 {
+    background: white;
+    color: var(--milky-coffee);
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 1.3rem;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+/* Tasks List */
+.tasks ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    color: var(--eucalyptus);
+}
+
+.tasks ul li:last-child {
+    border-bottom: none;
+}
+
+/* Timer Box */
+.timer-box {
+    text-align: center;
+    padding: 25px;
+}
+
+#timer {
+    font-size: 2.5rem;
+    margin: 15px 0;
+    color: var(--milky-coffee);
+    font-weight: 600;
+}
+
+/* Buttons (General and Timer) */
+button, .btn {
+    background: var(--roasted-peach);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 0.5rem;
+}
+
+button:hover, .btn:hover {
+    background: var(--milky-coffee);
+    transform: translateY(-2px);
+}
+
+/* Sleep Tracker Specific Styles */
+.sleep-schedule {
+    margin: 15px 0;
+}
+
+.sleep-schedule input[type="time"] {
+    padding: 5px 8px;
+    border: 1px solid var(--eucalyptus);
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+#calculate-sleep {
+    padding: 8px 15px;
+}
+
+/* Water Progress Bar Styling */
+.water-progress {
+    background: var(--whole-wheat); 
+    border-radius: var(--radius);
+    height: 15px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%; 
+    background: #4fc3f7; 
+    transition: width 0.4s ease-in-out;
+}
+
+/* Daily Challenge Styling */
+.daily-challenge h3 {
+    margin-bottom: 1rem;
+    color: var(--milky-coffee); 
+}
+
+/* Chart Size Controls */
+#spendingChart, #goalChart {
+    max-width: 300px; 
+    max-height: 300px;
+    display: block;
+    margin: 10px auto 0;
+}
+
+.goals.chart-wrapper {
+    padding: 15px; 
+    margin-top: 1.5rem; 
+}
+
+/* Images & Links */
+.sports-images {
+    display: flex; 
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.health-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+}
+
+.meal-box {
+    flex: 1;
+    text-align: center;
+}
+
+.meal-box p a {
+    color: var(--roasted-peach);
+    text-decoration: none;
+    font-weight: bold;
+    display: block; 
+    margin-top: 0.5rem;
+}
+
+.meal-box p a:hover {
+    color: var(--milky-coffee);
+    text-decoration: underline;
+}
+
+/* Notes */
+#note-area {
+    width: 100%;
+    height: 180px;
+    border: 1px solid var(--whole-wheat);
+    border-radius: var(--radius);
+    padding: 0.8rem;
+    font-size: 1rem;
+    outline: none;
+    resize: none;
+    transition: 0.3s;
+}
+
+#note-area:focus {
+    border-color: var(--roasted-peach);
+    box-shadow: 0 0 8px rgba(86, 124, 141, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+/* Navbar styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007ACC;
+  color: white;
+  padding: 10px 20px;
+}
+ 
+.navbar h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+ 
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 1rem;
+  transition: opacity 0.3s;
+}
+ 
+.nav-links a:hover {
+  opacity: 0.8;
+}
+ 
+/* Dark Mode Navbar */
+body.dark-mode .navbar {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+ 
+body.dark-mode .nav-links a {
+  color: #f0f0f0;
+}
+ 
+
+ 
+
+
+
+/* =========================================
+   DARK MODE STYLES (.dark-mode)
+   ========================================= */
+
+body.dark-mode {
+    background: #1e1e1e; /* Deep dark background */
+    color: #f0f0f0; /* Light text */
+}
+
+body.dark-mode .dashboard, 
+body.dark-mode .container {
+    background: #1e1e1e;
+}
+
+/* Navbar stays the same or can be darkened slightly */
+body.dark-mode .navbar {
+    background: linear-gradient(90deg, #1e1e1e, #333333);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .nav-links a:hover, 
+body.dark-mode .nav-links a.active {
+    color: #567c8d; /* roasted-peach accent */
+}
+
+/* Card/Panel Styles in Dark Mode */
+body.dark-mode .tasks, 
+body.dark-mode .goals, 
+body.dark-mode .notes, 
+body.dark-mode .daily-challenge, 
+body.dark-mode .timer-box, 
+body.dark-mode .meal-box {
+    background: #2b2b2b; /* Dark card color */
+    color: #f0f0f0;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+}
+
+/* Headings in Dark Mode */
+body.dark-mode .tasks h3, 
+body.dark-mode .goals h3, 
+body.dark-mode .notes h3, 
+body.dark-mode .daily-challenge h3 {
+    color: #f0f0f0; /* Light headings */
+}
+
+/* Live Clock */
+body.dark-mode .live-clock {
+    background: #000000;
+    color: #567c8d;
+    box-shadow: none;
+}
+
+/* Buttons in Dark Mode (Maintain Accent Color) */
+body.dark-mode button, 
+body.dark-mode .btn, 
+body.dark-mode #add-task, 
+body.dark-mode #calculate-sleep {
+    background: var(--roasted-peach);
+    color: white;
+}
+
+body.dark-mode button:hover, 
+body.dark-mode .btn:hover {
+    background: #6b8a92; /* Eucalyptus */
+}
+
+/* Note Area in Dark Mode */
+body.dark-mode #note-area {
+    background: #333333;
+    color: #f0f0f0;
+    border-color: #555555;
+}
+
+/* Helpful Links */
+body.dark-mode .helpful-link a {
+    color: var(--whole-wheat); 
+}
+
+
+
+
+
+  
+.global-utilities {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 900; 
+    width: 250px;
+}
+
+.global-task-box, .global-challenge-box {
+    padding: 1rem;
+    
+}
+
+
+body.dark-mode .global-task-box,
+body.dark-mode .global-challenge-box {
+    background: #2b2b2b; 
+    color: #f0f0f0;
+}
+
+
+
+
+
+
+.tasks ul li {
+   
+    display: flex; 
+    align-items: center;
+}
+
+.tasks ul li input[type="checkbox"] {
+    margin-right: 10px;
+   
+    width: 16px; 
+    height: 16px;
+    min-width: 16px; 
+}
+
+
+body.dark-mode #goalChart + div { 
+    color: #f0f0f0; 
+}
+
+body.dark-mode .meal-box canvas + div .chartjs-legend-label {
+    color: #f0f0f0 !important;
+}
+
+
+body.dark-mode .tasks {
+   
+    color: #f0f0f0; 
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   DARK MODE OVERRIDES FOR TIME PAGE
+   ========================================= */
+
+body.dark-mode .tasks-section, 
+body.dark-mode .timer-section, 
+body.dark-mode .sleep-section {
+    background: #2b2b2b;
+    color: #f0f0f0;
+}
+
+body.dark-mode .task-box {
+    background: #3b503d; 
+    color: #f0f0f0;
+}
+
+body.dark-mode #timer {
+    background: #1f1f1f;
+    color: var(--whole-wheat, #f0e68c); /* Light accent color */
+}
+
+body.dark-mode .sleep-schedule input[type="time"] {
+    background: #333;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+body.dark-mode .sleep-chart {
+    background: #2a3e4c; 
+    color: #f0f0f0;
+}
+
+body.dark-mode .note-circle {
+    background: #3c525a; 
+}
+
+body.dark-mode .note-popup {
+    background: #2b2b2b;
+}
+
+body.dark-mode .note-popup textarea {
+    background: #333333;
+    color: #f0f0f0;
+    border-color: #555555;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+.note-circle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #2f4156;
+  color: white;
+  font-size: 22px;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.note-circle:hover {
+  background: #567c8d;
+}
+
+.note-popup {
+  position: fixed;
+  bottom: 80px;
+  right: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  padding: 15px;
+  width: 250px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-popup.active {
+  display: flex;
+}
+
+.note-popup textarea {
+  width: 100%;
+  height: 100px;
+  resize: none;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+.note-popup button {
+  background: #2f4156;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.note-popup button:hover {
+  background: #567c8d;
+}
+
+
+
+
+
+
+
+
+
+
+/* ====== Finance Page Enhancements ====== */
+
+.chart-wrapper {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+/* 🎯 Savings Goal */
+.savings-goal {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 15px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.progress {
+  height: 15px;
+  width: 0%;
+  background: linear-gradient(90deg, #4fc3f7, #81c784);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.savings-goal button {
+  background-color: #4fc3f7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 15px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.savings-goal button:hover {
+  background-color: #03a9f4;
+}
+
+/* Chart Area */
+canvas {
+  width: 100%;
+  height: 100%;
+}
+
+
+
+
+
+
+/* ===== Full-Width Expense Breakdown ===== */
+.expense-full {
+  grid-column: 1 / -1; /* span full width if using CSS grid */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.full-expense-chart {
+  width: 90%;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.full-expense-chart canvas {
+  width: 100% !important;
+  height: 350px !important;
+}
+
+
+
+
+
+
+.nav-links {
+  flex-wrap: wrap;
+}
+
+
+
+
+#tts-btn, #tts-stop-btn {
+  margin-left: 0.5rem;   /* spacing between buttons */
+}
+
+
+
+
+
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px; /* fix height for all pages */
+  background-color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* space between links and buttons */
+}
+
+.nav-links a, .nav-links button {
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+

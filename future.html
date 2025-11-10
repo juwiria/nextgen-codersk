@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Planning | Schedura</title>
+  <link rel="icon" type="image/png" href="img/logo1.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+ 
+<nav class="navbar">
+  <h1>Schedura</h1>
+  <div class="nav-links">
+    <a href="home.html">🏠 Home</a>
+    <a href="time.html">⏱️ Time Management</a>
+    <a href="finance.html">💵 Finances</a>
+    <a href="future.html">🗞️ Future Planning</a>
+    <a href="health.html">👟 Sports & Health</a>
+
+    <!-- Buttons inside the same container -->
+    <button id="modeToggle">🌙</button>
+    <button id="tts-btn">🔊 Talk</button>
+    <button id="tts-stop-btn">⏹️ Stop</button>
+  </div>
+</nav>
+
+ 
+</nav>
+ 
+<main role="main">
+  <section class="dashboard">
+ 
+    <div class="left-panel">
+ 
+      <div class="motivation" aria-label="Motivational Quote" data-tts="Your future is created by what you do today, not tomorrow.">
+        <h2>"Your future is created by what you do today, not tomorrow."</h2>
+      </div>
+ 
+      <div class="tasks" aria-labelledby="goals-heading">
+        <h3 id="goals-heading" data-tts="Your Goals">Your Goals</h3>
+        <ul id="goal-list">
+          <li data-tts="Graduate with top honors"><input type="checkbox" aria-label="Graduate with top honors"> Graduate with top honors</li>
+          <li data-tts="Launch your first online project"><input type="checkbox" aria-label="Launch your first online project"> Launch your first online project</li>
+          <li data-tts="Save 10,000 EGP this year"><input type="checkbox" aria-label="Save 10,000 EGP this year"> Save 10,000 EGP this year</li>
+        </ul>
+        <button id="add-goal" aria-label="Add a new goal" data-tts="Add a new goal">Add Goal</button>
+      </div>
+ 
+      <div class="tasks" aria-labelledby="steps-heading">
+        <h3 id="steps-heading" data-tts="Steps to Achieve">Steps to Achieve</h3>
+        <ul id="step-list">
+          <li data-tts="Plan your weekly schedule"><input type="checkbox" aria-label="Plan your weekly schedule"> Plan your weekly schedule</li>
+          <li data-tts="Practice consistency daily"><input type="checkbox" aria-label="Practice consistency daily"> Practice consistency daily</li>
+          <li data-tts="Reflect on progress monthly"><input type="checkbox" aria-label="Reflect on progress monthly"> Reflect on progress monthly</li>
+        </ul>
+        <button id="add-step" aria-label="Add a new step" data-tts="Add a new step">Add Step</button>
+      </div>
+ 
+    </div>
+ 
+    <div class="right-panel">
+ 
+      <div class="sports-images">
+        <div class="meal-box" data-tts="Dream Big — Stay inspired">
+          <img src="img/future1.jpg" alt="Dream Big — Inspirational image showing someone reaching a goal" class="health-img">
+          <p>
+            Stay inspired —
+            <a href="https://www.mindtools.com/atwrkpp/future-planning" target="_blank" rel="noopener" data-tts="Read more about future planning on MindTools website">
+              Read more about future planning
+            </a>
+          </p>
+        </div>
+ 
+        <div class="meal-box" data-tts="Visualize your goals and track your journey daily.">
+          <img src="img/future2.jpg" alt="Plan Ahead — Image showing goal visualization and planning" class="health-img">
+          <p>Visualize your goals and track your journey daily.</p>
+        </div>
+      </div>
+ 
+      <div class="meal-box" aria-label="Progress Overview Chart" data-tts="Progress overview chart showing completed and remaining goals">
+        <h3>Progress Overview</h3>
+        <canvas id="goalChart" role="img" aria-label="Doughnut chart showing completed and remaining goals"></canvas>
+      </div>
+ 
+    </div>
+ 
+  </section>
+</main>
+ 
+<button class="note-circle" id="note-btn" aria-label="Open note popup" data-tts="Open note popup">📝</button>
+ 
+<div class="note-popup" id="note-popup" role="dialog" aria-modal="true" aria-labelledby="note-popup-title">
+  <h2 id="note-popup-title" class="visually-hidden" data-tts="Write a note">Write a note</h2>
+  <textarea placeholder="Write your note for this page..." aria-label="Note text area" data-tts="Write your note"></textarea>
+  <button id="close-note" aria-label="Close note popup" data-tts="Close note popup">Close</button>
+</div>
+ 
+<footer class="footer" role="contentinfo" data-tts="Footer: Made by Nextgen Coders with love">
+  <p>© 2025 Schedura — Made by Nextgen Coders ❤️</p>
+</footer>
+
+ 
+<script src="tts.js" defer></script>
+<script src="future.js" defer></script>
+ 
+</body>
+</html>
